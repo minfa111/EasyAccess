@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>EasyAccess - Multilingual Voice Assistant</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<header class="header">
+    <h1>EasyAccess</h1>
+    <p>Smart Multilingual Service Assistant</p>
+</header>
+
+<main class="container">
+
+    <!-- LANGUAGE SELECTION -->
+    <section class="language-section">
+        <label for="language">Choose Language:</label>
+
+        <select id="language" onchange="changeLanguage()">
+            <option value="en-IN">English</option>
+            <option value="ml-IN">Malayalam</option>
+            <option value="ta-IN">Tamil</option>
+            <option value="hi-IN">Hindi</option>
+            <option value="te-IN">Telugu</option>
+            <option value="kn-IN">Kannada</option>
+        </select>
+    </section>
+
+    <!-- WELCOME -->
+    <section class="welcome">
+        <h2 id="welcomeTitle">Welcome to EasyAccess!</h2>
+        <p id="welcomeText">
+            Access essential services easily using your language.
+        </p>
+    </section>
+
+    <!-- VOICE ASSISTANT -->
+    <section class="assistant">
+        <h2>Voice Assistant</h2>
+
+        <button type="button" onclick="startListening()">
+            🎤 Start Speaking
+        </button>
+
+        <button type="button" onclick="speakResponse()">
+            🔊 Speak Response
+        </button>
+
+        <p id="response">
+            Hello! How can I help you today?
+        </p>
+    </section>
+
+    <!-- SERVICES -->
+    <section class="services">
+        <h2>Our Services</h2>
+
+        <div class="service-grid">
+
+            <button type="button"
+                    data-service="health"
+                    onclick="openService('health')">
+                Healthcare
+            </button>
+
+            <button type="button"
+                    data-service="education"
+                    onclick="openService('education')">
+                Education
+            </button>
+
+            <button type="button"
+                    data-service="government"
+                    onclick="openService('government')">
+                Government Services
+            </button>
+
+            <button type="button"
+                    data-service="banking"
+                    onclick="openService('banking')">
+                Banking
+            </button>
+
+            <button type="button"
+                    data-service="public"
+                    onclick="openService('public')">
+                Public Services
+            </button>
+
+            <button type="button"
+                    data-service="rural"
+                    onclick="openService('rural')">
+                Rural Services
+            </button>
+
+        </div>
+    </section>
+
+    <!-- APPLICATION FORM -->
+    <section id="serviceSection" hidden>
+
+        <h2 id="serviceTitle"></h2>
+
+        <form id="serviceForm">
+
+            <div class="voice-form-controls">
+                <button type="button" onclick="startFormListening()">
+                    🎤 Fill Form by Voice
+                </button>
+            </div>
+
+            <p id="voiceStatus">
+                Use your voice or type your details.
+            </p>
+
+            <!-- DYNAMIC FORM FIELDS -->
+            <div id="formFields"></div>
+
+            <!-- EDIT BEFORE SUBMISSION -->
+            <button type="button" onclick="enableEditing()">
+                ✏️ Edit Details
+            </button>
+
+            <button type="submit" id="submitButton">
+                Submit Application
+            </button>
+
+        </form>
+
+        <p id="formMessage"></p>
+
+    </section>
+
+    <!-- EDIT EXISTING APPLICATION -->
+    <section class="edit-section">
+
+        <h2>✏️ Edit Submitted Application</h2>
+
+        <p>Enter your Application ID to find your application.</p>
+
+        <input
+            type="text"
+            id="applicationId"
+            placeholder="Enter Application ID"
+        >
+
+        <button type="button" onclick="loadApplication()">
+            Find Application
+        </button>
+
+        <div id="editApplicationArea" hidden>
+
+            <h3>Application Details</h3>
+
+            <div id="savedApplicationDetails"></div>
+
+            <button type="button" onclick="saveEditedApplication()">
+                💾 Save Changes
+            </button>
+
+        </div>
+
+        <p id="editMessage"></p>
+
+    </section>
+
+</main>
+
+<footer>
+    <p>EasyAccess - Inclusive Digital Services</p>
+</footer>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
